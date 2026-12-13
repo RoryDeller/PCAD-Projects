@@ -3,62 +3,61 @@ class Timer:
         self.__time = [hour,minute,second]               
 
     def __str__(self):                               # without __str__() an object can only print its memory address 
-        format = []                                  
+        temp = []                                  
         for i in range(0,3,1):
             value = self.__time[i]
             if value < 10:
-                format.append(f"0{value}")
-            else: format.append(value)
-        return f"{format[0]}:{format[1]}:{format[2]}"
+                temp.append(f"0{value}")
+            else: temp.append(value)
+        return f"{temp[0]}:{temp[1]}:{temp[2]}"
 
 
     def next_second(self):                           # When the time hits midnight, we break the increment at 00:00:00
-        overlap = 0                                  # Ovelap/Underflow count second + minute limits before evaluating hour limits
+        overlap = 0                                  # Overlap count second + minute limits before evaluating hour limits
         for i in range(2,-1,-1):
-            if overlap < 2 and self.__time[i] == 59:
+            if overlap < 2 and self.__time[i] >=59:
                 self.__time[i] = 0
                 overlap += 1
-            elif self.__time[i] == 23:
+                self.__time[i-1] += 1
+            elif self.__time[i] >= 23:
                 self.__time[0] = 0
                 break
-        else: self.__time[2] += 1
+        if overlap == 0:   self.__time[2] += 1
+                
 
             
-    def prev_second(self):                          
-        underflow = 0
+    def prev_second(self):                        
+        self.__time[2] -= 1
         for i in range(2,-1,-1):
-            if underflow < 2 and self.__time[i] <= 0:
-                self.__time[i] = 59  
-                underflow += 1
-            elif self.__time[i] <= 0:
-                self.__time[i] = 23
-                break 
-        else: self.__time[2] -= 1
+            if self.__time[i] < 0 and i > 0:
+                self.__time[i] = 59
+                if i > 0:
+                    self.__time[i-1] -= 1
+        if self.__time[0] < 0:
+            self.__time[0] = 23
+
+            
            
 
 
-timer = Timer(10, 10, 59)
+timer = Timer(23, 59, 59)
 print(timer)
 timer.next_second()
 print(timer)
 timer.prev_second()
 print(timer)
 
-timer2 = Timer(22,40,11)
-timer2.prev_second()
-print(timer2)
+
 
 # Feedback:
-# Output follows correct but I did not seperate the formatting from __str__ to a seperate a function explained in the lab hint
-# Will not assume from now on all the template is minimum to fill in IF explicitely mentioning extra functions/methods
+# Ensuring a 3 layer cascade is implemented to carry the 1 from both directions while still keeping the same complexity with list iterables
+# try not to increase complexity if not specified in the lab, otherwise more bugs are introduced despite having a passed the outputs
+# or perhaps I am fine spending longer on labs if I do it intentionally, but at the moment its out of habit
 
-# Bugs:
-# - format is a built in python function hence bad variable naming practice
-# - if timer object has __.time = [10, 10, 59] the program fails to output "10:11:00" and gives instead "10:10:01" for no partial overlap
 
 #######################################################################
 
-# Solution:
+# Sample Solution:
 
 def two_digits(val):
     s = str(val)
