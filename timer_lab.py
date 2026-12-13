@@ -51,9 +51,8 @@ print(timer)
 
 # Feedback:
 # Ensuring a 3 layer cascade is implemented to carry the 1 from both directions while still keeping the same complexity with list iterables
-# try not to increase complexity if not specified in the lab, otherwise more bugs are introduced despite having a passed the outputs
-# or perhaps I am fine spending longer on labs if I do it intentionally, but at the moment its out of habit
-
+# try not to increase complexity if not specified in the lab, otherwise more bugs are introduced despite having passed the outputs
+# control flow is ideal for known and fixed structure for readability
 
 #######################################################################
 
